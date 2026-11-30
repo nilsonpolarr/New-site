@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#55246f">
+  <meta name="description" content="Confira nosso catálogo de doces, chocolates, guloseimas e faça seu pedido online.">
+  <title>Minha Bomboniere | Catálogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style_bomboniere_profissional.css">
+  <script src="./script_bomboniere.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Página inicial da bomboniere">
+        <span class="brand-icon" aria-hidden="true">🍬</span>
+        <span class="brand-copy">
+          <strong id="storeTitle">Minha Bomboniere</strong>
+          <small id="storeSubtitle">Doces, carinho e alegria em cada escolha!</small>
+        </span>
+      </a>
+      <button class="cart-button" type="button" onclick="openCart()" aria-label="Abrir carrinho">
+        <span aria-hidden="true">🛒</span>
+        <span>Meu carrinho</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">SEJA BEM-VINDO(A)!</span>
+        <h1>Um mundo de <span>doces</span> espera por você.</h1>
+        <p>Escolha seus produtos favoritos, monte seu pedido e envie diretamente para nossa equipe.</p>
+        <a class="hero-link" href="#catalogo">Explorar produtos <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="candy candy-one">🍭</span>
+        <span class="candy candy-two">🍫</span>
+        <span class="candy candy-three">🍬</span>
+        <span class="candy candy-four">🍩</span>
+        <div class="hero-sticker">Feito para<br><b>adoçar</b> seu dia!</div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">NOSSO CATÁLOGO</span>
+          <h2>Encontre sua delícia favorita</h2>
+          <p>Veja os produtos disponíveis e adicione ao carrinho.</p>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Buscar por nome do produto..." oninput="renderProducts()" aria-label="Buscar produtos">
+      </div>
+
+      <section id="products" class="grid" aria-live="polite" aria-label="Lista de produtos"></section>
+    </section>
+
+    <section class="order-banner">
+      <div>
+        <span class="eyebrow">PRONTO PARA PEDIR?</span>
+        <h2>Seu próximo doce favorito está aqui.</h2>
+        <p>Adicione os produtos ao carrinho e finalize seu pedido pelo WhatsApp.</p>
+      </div>
+      <button class="primary-button" type="button" onclick="openCart()">Ver meu carrinho <span aria-hidden="true">→</span></button>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">🍬 <strong id="footerStoreName">Minha Bomboniere</strong></div>
+    <p>Obrigado pela preferência. Será um prazer atender você!</p>
+    <small>Os pedidos serão confirmados diretamente pela nossa equipe.</small>
+    <button class="admin-access" type="button" onclick="openAdmin()" aria-label="Acesso do responsável">⚙ Acesso do responsável</button>
+  </footer>
+
+  <!-- Janela do carrinho e finalização -->
+  <div class="modal" id="cartModal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="modalbox">
+      <div class="modalhead">
+        <div><span class="eyebrow">SEU PEDIDO</span><h2 id="cartTitle">Meu carrinho</h2></div>
+        <button class="close-button" type="button" onclick="closeModal('cartModal')" aria-label="Fechar">✕</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="total"><span>Total do pedido</span><strong id="cartTotal">R$ 0,00</strong></div>
+
+      <div class="form-section">
+        <h3>Seus dados</h3>
+        <div class="field">
+          <label for="customerName">Nome</label>
+          <input id="customerName" autocomplete="name" placeholder="Como podemos chamar você?">
+        </div>
+        <div class="field">
+          <label for="customerPhone">WhatsApp</label>
+          <input id="customerPhone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000">
+        </div>
+        <div class="field">
+          <label for="customerAddress">Endereço ou informação para retirada</label>
+          <textarea id="customerAddress" rows="2" placeholder="Informe o endereço ou escreva: retirada no local"></textarea>
+        </div>
+        <div class="field">
+          <label for="payment">Forma de pagamento</label>
+          <select id="payment" onchange="updatePaymentInformation()">
+            <option value="Pix">Pix</option>
+            <option value="Cartão">Cartão</option>
+            <option value="Dinheiro">Dinheiro</option>
+          </select>
+        </div>
+        <div id="paymentInfo" class="payment-info"></div>
+        <button class="submit-order" type="button" onclick="finishOrder()">Enviar pedido pelo WhatsApp <span aria-hidden="true">→</span></button>
+        <p class="fine-print">O pedido será enviado para confirmação. Esta página não realiza cobrança automática nem processa pagamentos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Área administrativa -->
+  <div class="modal" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modalbox admin-modal">
+      <div class="modalhead">
+        <div><span class="eyebrow">GERENCIAMENTO</span><h2 id="adminTitle">Área do responsável</h2></div>
+        <button class="close-button" type="button" onclick="closeModal('adminModal')" aria-label="Fechar">✕</button>
+      </div>
+      <p class="fine-print">Cadastre produtos e atualize as informações da bomboniere. Nesta versão, os dados ficam salvos apenas neste navegador.</p>
+
+      <div class="admin-section">
+        <h3>Dados da loja</h3>
+        <div class="field"><label for="cfgName">Nome da bomboniere</label><input id="cfgName" placeholder="Nome da loja"></div>
+        <div class="field"><label for="cfgWhats">WhatsApp da loja (com código do país e DDD)</label><input id="cfgWhats" inputmode="numeric" placeholder="Ex.: 5588999999999"></div>
+        <div class="field"><label for="cfgPix">Chave Pix</label><input id="cfgPix" placeholder="Informe a chave Pix"></div>
+        <button class="primary-button" type="button" onclick="saveSettings()">Salvar dados da loja</button>
+      </div>
+
+      <div class="admin-section">
+        <h3 id="formTitle">Adicionar produto</h3>
+        <div class="admin-grid">
+          <div class="field"><label for="pName">Nome do produto</label><input id="pName" placeholder="Ex.: Chocolate"></div>
+          <div class="field"><label for="pPrice">Preço (R$)</label><input id="pPrice" type="number" min="0" step="0.01" placeholder="5,00"></div>
+          <div class="field"><label for="pPhoto">Foto do produto</label><input id="pPhoto" type="file" accept="image/*"></div>
+        </div>
+        <div class="field"><label for="pDesc">Descrição (opcional)</label><input id="pDesc" placeholder="Breve descrição do produto"></div>
+        <div class="admin-actions">
+          <button class="primary-button" type="button" onclick="saveProduct()">Salvar produto</button>
+          <button class="secondary-button" type="button" onclick="resetProductForm()">Limpar campos</button>
+        </div>
+        <h3 class="registered-title">Produtos cadastrados</h3>
+        <div id="adminProducts"></div>
+      </div>
+      <p class="fine-print">Importante: para que todos os clientes vejam o mesmo catálogo em diferentes celulares, será necessário publicar o site e conectar uma base de dados compartilhada.</p>
+    </div>
+  </div>
+</body>
+</html>
